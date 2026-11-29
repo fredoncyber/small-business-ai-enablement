@@ -10,3 +10,6 @@ A proposed 90-minute training package for nontechnical small-business owners and
 - [Community pilot plan](../docs/community_pilot_plan.md)
 
 Use the toolkit locally if public hosting is unavailable. All example data are fictional; keep completed worksheets and feedback private. Separate permission is required for publication. No workshop attendance, feedback, deployment or real-world savings claimed.
+
+## Distribution
+Generate the allowlisted source ZIP using `python3 scripts/package_workshop.py` from the repository root or download the workshop-source artifact from a successful CI run. The formatted professional PDF/PPTX package is separate; see [release acceptance](../docs/release_acceptance.md). Never distribute completed forms.
