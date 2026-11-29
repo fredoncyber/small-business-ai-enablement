@@ -34,6 +34,12 @@ class TestToolkit(unittest.TestCase):
         with self.assertRaises(ValueError):
             analyze_metrics([{"before_minutes": "5e-324", "after_minutes": "100"}])
 
+    def test_prompt_limits(self):
+        with self.assertRaises(ValueError):
+            inquiry_prompt("x" * 12001, "facts")
+        with self.assertRaises(ValueError):
+            operations_prompt("😀" * 6001)
+
     def test_zero_baseline(self):
         self.assertIsNone(analyze_metrics([{"before_minutes": "0", "after_minutes": "0"}])["change_percent"])
 
