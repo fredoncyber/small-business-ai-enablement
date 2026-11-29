@@ -23,6 +23,7 @@ jobs:
           python src/toolkit.py inquiry --question 'Can I pick up Saturday?' --facts examples/approved_business_facts.txt
           python src/toolkit.py operations --details examples/program_details.txt
           python src/toolkit.py metrics --csv examples/synthetic_time_study.csv
+          python src/pilot_analysis.py --csv examples/synthetic_community_trials.csv
       - name: Check documentation targets
         run: |
           python - <<'PY'
@@ -43,3 +44,7 @@ jobs:
           node-version: '22'
       - run: node --test web/core.test.js
       - run: node --check web/app.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m unittest discover -s tests -p test_prompt_parity.py -v
