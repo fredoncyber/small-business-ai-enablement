@@ -43,7 +43,7 @@ Python 3.10+; standard library only. The program prints drafts and calculations;
 3. **Prepare:** Confirm approved facts and remove private or regulated information.
 4. **Draft:** Run a local prompt generator and paste into an approved AI tool.
 5. **Review:** The owner verifies every claim; no automatic posting, sending, or business decisions.
-6. **Measure:** Use `templates/pilot_measurement_log.csv` and the metrics command.
+6. **Measure:** Use `templates/pilot_measurement_log.csv` and the metrics command, or the [matched community pilot analyzer](docs/pilot_analysis.md) with `templates/community_pilot_trials.csv`.
 7. **Teach:** Use `docs/workshop_agenda.md` and `docs/participant_quickstart.md`.
 
 ## Evidence status
