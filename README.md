@@ -1,5 +1,7 @@
 # Small Business AI Enablement Toolkit
 
+Release candidate: v0.3.0 · [Changelog](CHANGELOG.md) · [Release acceptance](docs/release_acceptance.md)
+
 **Practical AI adoption · Responsible automation · Measurable business value**
 
 Independent portfolio project by [fredoncyber](https://github.com/fredoncyber). Not affiliated with or endorsed by OpenAI or OpenWorks.
@@ -25,6 +27,8 @@ See [participant quickstart](docs/participant_quickstart.md), [browser walkthrou
 - [Evaluation methodology](docs/evaluation_methodology.md): quality, approval, time, regressions and acceptance criteria.
 - [Trial CSV template](templates/community_pilot_trials.csv), [quality scorecard](templates/pilot_quality_scorecard.md), [case study template](templates/community_case_study.md), [readiness assessment](templates/ai_readiness_assessment.md).
 - [Local pilot analyzer](docs/pilot_analysis.md): aggregate matched-trial evidence without sending records to external services.
+
+Download the workshop source archive from a successful CI run or generate it locally with `python3 scripts/package_workshop.py`. See [release acceptance](docs/release_acceptance.md) for separate professional PDF/PPTX distribution.
 
 Keep completed records outside GitHub. All example data are fictional.
 
