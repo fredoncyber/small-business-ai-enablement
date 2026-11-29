@@ -3,11 +3,13 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       matrix:
         python-version: ['3.10', '3.13']
@@ -16,35 +18,53 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Unit tests
-        run: python -m unittest discover -s tests -v
+      - run: python -m unittest discover -s tests -v
       - name: CLI smoke tests
         run: |
           python src/toolkit.py inquiry --question 'Can I pick up Saturday?' --facts examples/approved_business_facts.txt
           python src/toolkit.py operations --details examples/program_details.txt
           python src/toolkit.py metrics --csv examples/synthetic_time_study.csv
           python src/pilot_analysis.py --csv examples/synthetic_community_trials.csv
-      - name: Check documentation targets
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import re
-          for doc in [Path('README.md'), *Path('docs').glob('*.md'), *Path('workshop').glob('*.md'), *Path('templates').glob('*.md')]:
-              for target in re.findall(r'\]\(([^)]+)\)', doc.read_text()):
-                  if '://' not in target and not target.startswith('#'):
-                      assert (doc.parent / target.split('#')[0]).exists(), (doc, target)
-          PY
-
+      - run: python scripts/validate_docs.py
   browser-core:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test web/core.test.js
-      - run: node --check web/app.js
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - run: node --test web/core.test.js
+      - run: node --check web/app.js
       - run: python -m unittest discover -s tests -p test_prompt_parity.py -v
+  browser-e2e:
+    # Playwright 1.58.2 does not support Ubuntu 26.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned test runner
+        run: npm install --no-save --no-package-lock --ignore-scripts @playwright/test@1.58.2
+      - run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - run: python scripts/stage_pages.py
+      - run: python scripts/validate_docs.py
+      - name: Test exact public asset allowlist
+        run: npx --no-install playwright test
+        env:
+          PAGES_STAGE: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
