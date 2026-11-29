@@ -11,6 +11,8 @@ FILES = (
     "templates/community_pilot_trials.csv", "templates/community_case_study.md",
     "templates/pilot_handover.md", "templates/pilot_quality_scorecard.md",
     "examples/synthetic_community_trials.csv", "src/pilot_analysis.py",
+    "docs/release_acceptance.md", "docs/release_validation.md", "docs/public_demo_setup.md",
+    "scripts/package_workshop.py",
     "web/index.html", "web/style.css", "web/core.js", "web/app.js",
     "web/portfolio.html", "web/portfolio.css",
 )
