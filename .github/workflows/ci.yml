@@ -26,6 +26,24 @@ jobs:
           python src/toolkit.py metrics --csv examples/synthetic_time_study.csv
           python src/pilot_analysis.py --csv examples/synthetic_community_trials.csv
       - run: python scripts/validate_docs.py
+      - run: python scripts/check_version.py
+  workshop-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python scripts/check_version.py
+      - run: python -m unittest discover -s tests -p test_release_package.py -v
+      - run: python scripts/package_workshop.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workshop-source
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
   browser-core:
     runs-on: ubuntu-latest
     timeout-minutes: 10
