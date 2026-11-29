@@ -1,4 +1,4 @@
-# Browser demonstration (v0.2)
+# Browser demonstration (v0.3.0)
 
 Download or clone the repository, then open `web/index.html` in a modern browser. If local file restrictions prevent scripts or clipboard access, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory web` from the repository root and open http://127.0.0.1:8000. Stop with Ctrl+C.
 
