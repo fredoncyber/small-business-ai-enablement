@@ -17,12 +17,14 @@ Before using organization information, obtain permission for the task, approved 
 ## Proposed acceptance criteria (not achieved)
 - Three matched pairs with complete timing and quality records.
 - All released outputs fact-checked and approved; no sensitive information entered.
-- At least 20% reduction in total preparation time, without a decline in quality; report failures honestly.
+- At least 20% reduction in total preparation time, without a decline in either mean first-pass or mean final quality; report failures honestly.
 - Second coordinator can independently prepare and review a new brief.
 - No claimed commercial cash savings; report measured time separately from hypothetical labor value.
 
 ## Quality rubric
 Score each criterion 0 (missing/incorrect), 1 (partial), or 2 (complete/accurate): factual accuracy, completeness of required fields, actionable assignments, explicit unknowns, clarity. Maximum 10. Any fabricated consequential fact or unauthorized disclosure is a release blocker regardless of score. Record first-pass and final scores separately.
+
+See the [canonical evaluation methodology](evaluation_methodology.md) for metric definitions and full acceptance criteria. Use the [quality scorecard](../templates/pilot_quality_scorecard.md) to retain factual-accuracy scores separately from approval.
 
 ## Evidence
 Use the blank [trial log](../templates/community_pilot_trials.csv), [case study](../templates/community_case_study.md), and [handover guide](../templates/pilot_handover.md). Copy templates to approved private storage; never commit completed records. No trial, consent, measured improvement or endorsement is represented as completed.

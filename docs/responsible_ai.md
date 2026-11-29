@@ -9,3 +9,5 @@
 - Define owner, rollback method, escalation and deletion/retention steps before deployment.
 - Keep source and measured data private; only publish anonymized, permissioned aggregate information.
 - Review actual provider terms and controls before handling business-sensitive data.
+
+See [threat model](threat_model.md) for residual risks and [security policy](../SECURITY.md) for reporting repository vulnerabilities. If organizational information is exposed, stop and follow the organization's incident process.

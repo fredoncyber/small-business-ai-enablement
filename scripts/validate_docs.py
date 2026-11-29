@@ -24,7 +24,7 @@ class Assets(HTMLParser):
 
 
 def validate():
-    for doc in [ROOT / "README.md", *(ROOT / "docs").rglob("*.md"),
+    for doc in [ *ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"),
                 *(ROOT / "workshop").rglob("*.md"), *(ROOT / "templates").rglob("*.md")]:
         for target in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
             u = urlsplit(target)

@@ -2,6 +2,8 @@
 
 CI checks Python 3.10 and 3.13, CLI smoke commands, prompt parity, JavaScript core tests and syntax, local documentation and HTML references, and browser interactions with the six explicitly staged public assets. Playwright uses Chromium, Firefox, WebKit and a mobile Chromium emulation. Clipboard tests stub success and denial in the browser; they do not establish native OS clipboard behavior.
 
+The browser job pins Ubuntu 24.04 after Playwright 1.58.2 failed on Ubuntu 26.04. Review compatibility when upgrading. See [verified PR #8 run](https://github.com/fredoncyber/small-business-ai-enablement/actions/runs/46213302070) for the historical passing run; subsequent commits require their own validation.
+
 ## Local commands
 ```bash
 python3 -m unittest discover -s tests -v
