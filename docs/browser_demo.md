@@ -13,4 +13,4 @@ Download or clone the repository, then open `web/index.html` in a modern browser
 No model call, analytics, storage, integrations or automatic sends. Prompt instructions are not a technical guarantee against hallucination or injection. Clipboard and third-party AI services are outside app control. Use sanitized data and human review.
 
 ## Validation
-Run `node --test web/core.test.js` with Node 22 and `python3 -m unittest discover -s tests -v`. CI tests core functions and CLI commands; manual browser walkthrough is separate. No real client deployment or outcomes claimed.
+Run `node --test web/core.test.js` with Node 22 and `python3 -m unittest discover -s tests -v`. CI is configured to test core functions, CLI commands and browser workflows; see [release validation](release_validation.md). Manual public-site acceptance remains separate. No real client deployment or outcomes claimed.
