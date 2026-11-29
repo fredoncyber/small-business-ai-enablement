@@ -6,6 +6,7 @@ Independent project, not an OpenWorks endorsement. Status is evidence-based; upd
 |---|---|---|
 | Browser toolkit and Python CLI implemented | Implemented | [Browser source](../web/index.html), [CLI](../src/toolkit.py) |
 | Automated core tests configured | Implemented | [CI workflow](../.github/workflows/ci.yml), [JS tests](../web/core.test.js), [Python tests](../tests/test_toolkit.py) |
+| Browser tests on PR #8 corrective commit | 40 passed | [CI run 16](https://github.com/fredoncyber/small-business-ai-enablement/actions/runs/46213302070) — staged assets, not public-site acceptance |
 | Workshop curriculum prepared | Prepared | [Workshop package](../workshop/README.md) |
 | Community pilot designed | Prepared | [Pilot plan](community_pilot_plan.md) |
 | Public portfolio and toolkit accessible | Pending independent verification | [Deployment guide](public_demo_setup.md) |
